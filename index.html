@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complex Number Playground</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#61708a;--accent:#3659d9;--line:#dce4f0;--soft:#edf2ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#172554,#3659d9);color:white;padding:38px 20px}
+.wrap{max-width:1050px;margin:auto;padding:0 18px}h1{margin:0;font-size:clamp(2rem,5vw,3rem)}header p{margin:8px 0 0;color:#e0e8ff}
+main{padding:24px 0 50px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 5px 20px #24365b0a;margin-bottom:18px}
+h2{font-size:1.25rem;margin:0 0 12px}h3{font-size:1rem;margin:18px 0 6px}.muted{color:var(--muted)}.inputs{display:flex;gap:12px;flex-wrap:wrap}.field{flex:1;min-width:130px}.field label{display:block;font-weight:650;margin-bottom:5px}.field input{width:100%;padding:12px;border:1px solid #bdc9dc;border-radius:9px;font:inherit}
+button{border:0;border-radius:9px;padding:11px 16px;background:var(--accent);color:white;font-weight:700;cursor:pointer;margin:8px 6px 0 0}button.secondary{background:var(--soft);color:#2444b4;border:1px solid #d7e0ff}button:hover{filter:brightness(.96)}
+.result{background:#f8faff;border:1px solid var(--line);padding:12px;border-radius:10px;margin:8px 0;overflow-wrap:anywhere}.result strong{display:block;color:#34476c;font-size:.88rem}.math{font-family:Georgia,serif;font-size:1.12rem}
+#plane{width:100%;height:310px;display:block;background:#fbfcff;border:1px solid var(--line);border-radius:10px}
+.steps li{margin:8px 0}.pill{display:inline-block;background:#edf2ff;color:#2949b9;border-radius:20px;padding:3px 10px;font-size:.85rem}
+.tests{width:100%;border-collapse:collapse;font-size:.94rem}.tests th,.tests td{padding:9px;border-bottom:1px solid var(--line);text-align:left}.tests th{background:#f5f7fc}
+footer{text-align:center;color:var(--muted);padding:20px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.card{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<span class="pill">Engineering Mathematics – I</span>
+<h1>Complex Number Playground</h1>
+<p>Explore rectangular, polar and exponential forms of a complex number.</p>
+</div></header>
+<main class="wrap">
+<div class="grid">
+<section class="card">
+<h2>Complex number calculator</h2>
+<p class="muted">Enter the real part (a) and imaginary coefficient (b) for z = a + bi.</p>
+<div class="inputs">
+<div class="field"><label for="real">Real part (a)</label><input id="real" type="number" step="any" value="3"></div>
+<div class="field"><label for="imag">Imaginary part (b)</label><input id="imag" type="number" step="any" value="4"></div>
+</div>
+<button id="calculate">Calculate forms</button>
+<button class="secondary" id="reset">Reset</button>
+<div id="error" role="alert" style="color:#b42318"></div>
+<h3>Results</h3>
+<div class="result"><strong>Rectangular form</strong><span class="math" id="rect">3 + 4i</span></div>
+<div class="result"><strong>Magnitude (r)</strong><span class="math" id="mag">5</span></div>
+<div class="result"><strong>Argument (θ)</strong><span class="math" id="arg">53.13°</span></div>
+<div class="result"><strong>Polar form</strong><span class="math" id="polar">5(cos 53.13° + i sin 53.13°)</span></div>
+<div class="result"><strong>Exponential form</strong><span class="math" id="exp">5e^(i × 53.13°)</span></div>
+</section>
+<section class="card">
+<h2>Argand plane</h2>
+<p class="muted">The horizontal axis represents the real part; the vertical axis represents the imaginary part.</p>
+<canvas id="plane" aria-label="Graph of the complex number on the Argand plane"></canvas>
+<p class="muted" id="plotlabel">Point plotted: (3, 4)</p>
+</section>
+</div>
+<section class="card">
+<h2>Step-by-step working</h2>
+<ol class="steps" id="steps">
+<li>Given: z = 3 + 4i, so a = 3 and b = 4.</li>
+<li>Magnitude: r = √(a² + b²) = √(9 + 16) = 5.</li>
+<li>Argument: θ = tan⁻¹(b/a) = tan⁻¹(4/3) = 53.13°.</li>
+<li>Polar form: z = 5(cos 53.13° + i sin 53.13°).</li>
+<li>Exponential form: z = 5e^(i × 53.13°).</li>
+</ol>
+</section>
+<section class="card">
+<h2>Short theory</h2>
+<p>A complex number is written as <b>z = a + bi</b>, where a is the real part, b is the imaginary coefficient and i² = −1.</p>
+<ul>
+<li><b>Rectangular form:</b> z = a + bi</li>
+<li><b>Polar form:</b> z = r(cos θ + i sin θ)</li>
+<li><b>Exponential form:</b> z = re<sup>iθ</sup></li>
+</ul>
+<p>Here, <b>r = √(a² + b²)</b> is the magnitude and <b>θ = atan2(b, a)</b> is the argument. The atan2 function gives the correct quadrant. This website displays θ in degrees.</p>
+</section>
+<section class="card">
+<h2>Five test problems</h2>
+<p class="muted">Use these examples to test the calculator. Select “Try” to load each problem, then calculate and compare the result with the expected magnitude and argument.</p>
+<table class="tests">
+<thead><tr><th>Problem</th><th>Complex number</th><th>Expected magnitude</th><th>Expected argument</th><th></th></tr></thead>
+<tbody id="testrows"></tbody>
+</table>
+<p class="muted" style="font-size:.9rem">Test values are rounded to 2 decimal places. For zero, the argument is undefined.</p>
+</section>
+<footer>Complex Number Playground · Built for Engineering Mathematics – I</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>{if(Math.abs(n)<1e-10)n=0;return Number(n.toFixed(4)).toString()};
+function calculate(){
+ const a=Number($('real').value), b=Number($('imag').value);
+ $('error').textContent='';
+ if($('real').value.trim()===''||$('imag').value.trim()===''||!Number.isFinite(a)||!Number.isFinite(b)){
+   $('error').textContent='Please enter valid numbers for both fields.';return;
+ }
+ const r=Math.hypot(a,b);
+ if(r===0){
+  $('rect').textContent='0';$('mag').textContent='0';$('arg').textContent='Undefined (argument of zero is not defined)';
+  $('polar').textContent='Not defined for z = 0';$('exp').textContent='Not defined for z = 0';
+  $('steps').innerHTML='<li>Given: z = 0 + 0i = 0.</li><li>Magnitude: r = √(0² + 0²) = 0.</li><li>The argument of zero is undefined because the zero point has no direction.</li><li>Polar and exponential forms with a direction are therefore not defined.</li>';
+  draw(a,b);return;
+ }
+ const theta=Math.atan2(b,a), deg=theta*180/Math.PI, absdeg=((deg%360)+360)%360;
+ const rect=a===0?`${fmt(b)}i`:b===0?`${fmt(a)}`:`${fmt(a)} ${b<0?'-':'+'} ${fmt(Math.abs(b))}i`;
+ $('rect').textContent=rect;$('mag').textContent=fmt(r);$('arg').textContent=`${fmt(deg)}° (principal value)`;
+ $('polar').textContent=`${fmt(r)}(cos ${fmt(deg)}° + i sin ${fmt(deg)}°)`;
+ $('exp').textContent=`${fmt(r)}e^(i × ${fmt(theta)} rad)`;
+ const ratio=a===0?'a = 0, so use the point’s quadrant to determine θ':`tan θ = b/a = ${fmt(b)}/${fmt(a)} = ${fmt(b/a)}`;
+ $('steps').innerHTML=`<li>Given: z = ${rect}, so a = ${fmt(a)} and b = ${fmt(b)}.</li>
+ <li>Magnitude: r = √(a² + b²) = √(${fmt(a*a)} + ${fmt(b*b)}) = ${fmt(r)}.</li>
+ <li>Argument: ${ratio}. Using atan2(b, a), θ = ${fmt(deg)}°.</li>
+ <li>Polar form: z = ${fmt(r)}(cos ${fmt(deg)}° + i sin ${fmt(deg)}°).</li>
+ <li>Exponential form: convert θ to radians: ${fmt(deg)}° × π/180 = ${fmt(theta)} rad; therefore z = ${fmt(r)}e^(i × ${fmt(theta)}).</li>`;
+ $('plotlabel').textContent=`Point plotted: (${fmt(a)}, ${fmt(b)})`;
+ draw(a,b);
+}
+function draw(a,b){
+ const c=$('plane'),ctx=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,dpr=window.devicePixelRatio||1;
+ c.width=w*dpr;c.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ const pad=34, max=Math.max(5,Math.abs(a)*1.25,Math.abs(b)*1.25), scale=(Math.min(w,h)-2*pad)/(2*max),cx=w/2,cy=h/2;
+ ctx.clearRect(0,0,w,h);ctx.strokeStyle='#e4eaf3';ctx.lineWidth=1;
+ for(let n=-Math.floor(max);n<=Math.floor(max);n++){
+  let x=cx+n*scale,y=cy-n*scale;
+  ctx.beginPath();ctx.moveTo(x,pad/2);ctx.lineTo(x,h-pad/2);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(pad/2,y);ctx.lineTo(w-pad/2,y);ctx.stroke();
+ }
+ ctx.strokeStyle='#61708a';ctx.lineWidth=1.6;
+ ctx.beginPath();ctx.moveTo(pad/2,cy);ctx.lineTo(w-pad/2,cy);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(cx,pad/2);ctx.lineTo(cx,h-pad/2);ctx.stroke();
+ ctx.fillStyle='#52627b';ctx.font='12px system-ui';ctx.fillText('Real',w-42,cy-8);ctx.fillText('Imaginary',cx+7,16);
+ ctx.strokeStyle='#3659d9';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+a*scale,cy-b*scale);ctx.stroke();
+ ctx.fillStyle='#3659d9';ctx.beginPath();ctx.arc(cx+a*scale,cy-b*scale,6,0,Math.PI*2);ctx.fill();
+ ctx.fillText(`(${fmt(a)}, ${fmt(b)})`,Math.min(w-90,cx+a*scale+9),Math.max(15,cy-b*scale-10));
+}
+const tests=[
+ {a:3,b:4,r:'5.00',t:'53.13°'},
+ {a:1,b:1,r:'1.41',t:'45.00°'},
+ {a:-3,b:4,r:'5.00',t:'126.87°'},
+ {a:-2,b:-2,r:'2.83',t:'-135.00°'},
+ {a:0,b:5,r:'5.00',t:'90.00°'}
+];
+$('testrows').innerHTML=tests.map((v,i)=>`<tr><td>${i+1}</td><td>${v.a} ${v.b<0?'-':'+'} ${Math.abs(v.b)}i</td><td>${v.r}</td><td>${v.t}</td><td><button class="secondary" data-i="${i}">Try</button></td></tr>`).join('');
+$('testrows').addEventListener('click',e=>{const i=e.target.dataset.i;if(i===undefined)return;$('real').value=tests[i].a;$('imag').value=tests[i].b;calculate()});
+$('calculate').addEventListener('click',calculate);
+$('reset').addEventListener('click',()=>{$('real').value=3;$('imag').value=4;calculate()});
+window.addEventListener('resize',()=>draw(Number($('real').value)||0,Number($('imag').value)||0));
+calculate();
+</script>
+</body></html>
